@@ -1,105 +1,95 @@
+
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-import {
-  removeFromCart,
-  addToCart,
-  decreaseQuantity
-} from "./CartSlice";
 import "./Cart.css";
 
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+import {
+  removeFromCart,
+  incrementCart,
+  decrementCart,
+  clearCart
+} from "./CartSlice";
+
 function Cart() {
-  const cartItems = useSelector((state) => state.cart);
-  const dispatch = useDispatch();
-
-  const getPrice = (price) => {
-    return Number(String(price).replace(/[^\d.]/g, "")) || 0;
-  };
-
-  const totalAmount = cartItems.reduce((total, item) => {
-    return total + getPrice(item.price) * (item.cartQuantity || 1);
-  }, 0);
+  let cartItems = useSelector((globalState) => globalState.cart || []);
+  let dispatch = useDispatch();
 
   return (
     <div className="cart-container">
 
-      <h1>🛒 My Shopping Cart</h1>
-      <p className="cart-subtitle">
-        Your fresh picks, all in one place!
-      </p>
+      <h1>🛒 My Cart Details</h1>
+
+      <ToastContainer position="top-right" autoClose={3000} />
+
+      <button
+        onClick={() => {
+          dispatch(clearCart());
+          toast.error("Cart Cleared!");
+        }}
+      >
+        Clear Cart
+      </button>
 
       {cartItems.length === 0 ? (
-        <div className="empty-cart">
-          <div className="empty-icon">🛒</div>
-          <h2>Your Cart is Empty!</h2>
-          <p>Discover fresh products and add them to your cart.</p>
-        </div>
+        <h2>Your Cart is Empty!</h2>
       ) : (
-        <>
-          <div className="cart-items">
 
-            {cartItems.map((item, index) => {
-              const price = getPrice(item.price);
-              const quantity = item.cartQuantity || 1;
+        cartItems.map((item) => (
 
-              return (
-                <div className="cart-item" key={item.id ?? item.name ?? index}>
+          <div className="cart-item" key={item.id ?? item.name}>
 
-                  <div className="cart-product-info">
-                    <h3>{item.name}</h3>
-                    <p className="cart-price">Price: ₹{price}</p>
+            <h3>Product Name: {item.name}</h3>
 
-                    {typeof item.quantity === "string" && (
-                      <p className="package-size">
-                        Package Size: {item.quantity}
-                      </p>
-                    )}
+            <h3>Price: ₹{item.price}</h3>
 
-                    <p className="subtotal">
-                      Subtotal: ₹{price * quantity}
-                    </p>
-                  </div>
+            <h3>Quantity: {item.quantity}</h3>
 
-                  <div className="quantity-controls">
-                    <button
-                      onClick={() =>
-                        dispatch(decreaseQuantity(item.name))
-                      }
-                    >
-                      −
-                    </button>
+            <h3>
+              Total Price: ₹
+              {Number(String(item.price).replace(/[^\d.]/g, "")) *
+                item.quantity}
+            </h3>
 
-                    <span>{quantity}</span>
-
-                    <button
-                      onClick={() => dispatch(addToCart(item))}
-                    >
-                      +
-                    </button>
-                  </div>
-
-                  <button
-                    className="remove-btn"
-                    onClick={() =>
-                      dispatch(removeFromCart(item.name))
-                    }
-                  >
-                    Remove
-                  </button>
-
-                </div>
-              );
-            })}
-
-          </div>
-
-          <div className="cart-summary">
-            <h2>Order Summary</h2>
-            <h3>Total Amount: ₹{totalAmount}</h3>
-            <button className="checkout-btn">
-              Proceed to Checkout →
+            <button
+              onClick={() => {
+                dispatch(removeFromCart(item));
+                toast.error(
+                  `Product ${item.name} removed successfully!`
+                );
+              }}
+            >
+              Remove
             </button>
+
+            <button
+              onClick={() => {
+                dispatch(incrementCart(item));
+                toast.success(
+                  `${item.name} quantity increased!`
+                );
+              }}
+            >
+              +
+            </button>
+
+            <button
+              onClick={() => {
+                dispatch(decrementCart(item));
+                toast.info(
+                  `${item.name} quantity decreased!`
+                );
+              }}
+            >
+              -
+            </button>
+
           </div>
-        </>
+
+        ))
+
       )}
 
     </div>
