@@ -34,7 +34,7 @@ function Veg() {
   return (
     <div className="veg-container">
     
-    <ToastContainer position="top-center" autoClose={5000} />
+    <ToastContainer position="top left" autoClose={5000} />
 
       <div className="veg-grid">
         {vegetables.map((item) => (

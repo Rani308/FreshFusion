@@ -5,7 +5,7 @@ import { useSelector } from "react-redux";
 import Home from "./Home.jsx";
 import Veg from "./Veg.jsx";
 import NonVeg from "./NonVeg.jsx";
-import AboutUs from "./AboutUs.jsx";
+import AboutUs from "./AboutUsTemp.jsx";
 import Cart from "./Cart.jsx";
 
 import "./App.css";
