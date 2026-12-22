@@ -1,29 +1,41 @@
+
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8faf7;
+}
+
+/* Main App */
+.app {
+  min-height: 100vh;
+}
+
+/* Navigation Bar */
 .navbar {
   width: 100%;
-  min-height: 75px;
+  min-height: 85px;
+  background-color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 15px 6%;
-  background: #ffffff;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+  padding: 15px 50px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
+/* Logo */
 .logo {
-  font-size: 26px;
+  font-size: 27px;
   font-weight: bold;
-  color: #557b46;
+  color: #238636;
   text-decoration: none;
-  white-space: nowrap;
 }
 
+/* Navigation Links */
 .navbar nav {
   display: flex;
   align-items: center;
@@ -31,47 +43,80 @@
 }
 
 .navbar nav a {
-  color: #304b37;
   text-decoration: none;
+  color: #333333;
   font-size: 16px;
   font-weight: 600;
-  white-space: nowrap;
   transition: 0.3s;
 }
 
 .navbar nav a:hover {
-  color: #d88d5e;
+  color: #238636;
 }
 
-.cart-link {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
+/* Cart Count */
 .cart-count {
-  background: #d88d5e;
+  background-color: #238636;
   color: white;
-  min-width: 22px;
-  height: 22px;
-  padding: 2px 6px;
+  padding: 4px 9px;
   border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  margin-left: 5px;
   font-size: 12px;
-  font-weight: bold;
 }
 
-@media (max-width: 768px) {
-  .navbar {
-    flex-direction: column;
-    gap: 15px;
-  }
+/* Logout Button */
+.navbar button {
+  background-color: #238636;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
 
-  .navbar nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-  }
+.navbar button:hover {
+  background-color: #176b29;
+}
+
+/* Main Content */
+main {
+  padding: 25px;
+}
+
+/* Register and Login */
+.auth-container {
+  width: 350px;
+  margin: 60px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+.auth-container h2 {
+  color: #238636;
+  margin-bottom: 20px;
+}
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-container input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.auth-container button {
+  padding: 12px;
+  background: #238636;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
 }
